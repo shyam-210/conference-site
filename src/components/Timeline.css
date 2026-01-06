@@ -1,0 +1,123 @@
+.timeline-section {
+    background: linear-gradient(180deg, var(--color-bg-secondary) 0%, var(--color-bg-primary) 100%);
+}
+
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--space-xl) 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--gradient-primary);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: var(--space-3xl);
+    width: calc(50% - var(--space-xl));
+}
+
+.timeline-item:nth-child(odd) {
+    margin-left: 0;
+    margin-right: auto;
+    padding-right: var(--space-2xl);
+}
+
+.timeline-item:nth-child(even) {
+    margin-left: auto;
+    margin-right: 0;
+    padding-left: var(--space-2xl);
+}
+
+.timeline-content {
+    padding: var(--space-xl);
+    position: relative;
+}
+
+.timeline-dot {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    top: 30px;
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+}
+
+.timeline-item:nth-child(odd) .timeline-dot {
+    right: -10px;
+}
+
+.timeline-item:nth-child(even) .timeline-dot {
+    left: -10px;
+}
+
+.timeline-icon {
+    font-size: var(--text-4xl);
+    color: var(--color-accent-teal);
+    margin-bottom: var(--space-md);
+}
+
+.timeline-title {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+    color: var(--color-text-primary);
+}
+
+.timeline-date {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-accent-purple);
+    margin-bottom: var(--space-md);
+}
+
+.timeline-description {
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+.btn-abstract {
+    margin-top: var(--space-md);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .timeline::before {
+        left: 20px;
+    }
+
+    .timeline-item {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: var(--space-3xl) !important;
+        padding-right: 0 !important;
+    }
+
+    .timeline-dot {
+        left: 11px !important;
+        right: auto !important;
+    }
+
+.timeline-icon {
+        font-size: var(--text-3xl);
+    }
+
+    .timeline-title {
+        font-size: var(--text-xl);
+    }
+
+    .timeline-date {
+        font-size: var(--text-base);
+    }
+}
