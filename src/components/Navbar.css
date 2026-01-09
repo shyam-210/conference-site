@@ -54,6 +54,11 @@
     color: var(--color-accent-teal);
 }
 
+.nav-link.active {
+    color: var(--color-accent-teal);
+    font-weight: 700;
+}
+
 .btn-register {
     display: none;
 }

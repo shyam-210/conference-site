@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { FaBars, FaTimes } from 'react-icons/fa';
 import './Navbar.css';
 
-const Navbar = () => {
+const Navbar = ({ activeTab, onTabChange, tabs }) => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -16,22 +16,10 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const scrollToSection = (id) => {
-        const element = document.getElementById(id);
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-            setIsMobileMenuOpen(false);
-        }
+    const handleTabClick = (tabId) => {
+        onTabChange(tabId);
+        setIsMobileMenuOpen(false);
     };
-
-    const navLinks = [
-        { id: 'home', label: 'Home' },
-        { id: 'about', label: 'About' },
-        { id: 'topics', label: 'Topics' },
-        { id: 'timeline', label: 'Dates' },
-        { id: 'registration', label: 'Registration' },
-        { id: 'venue', label: 'Venue' },
-    ];
 
     return (
         <motion.nav
@@ -41,16 +29,19 @@ const Navbar = () => {
             transition={{ duration: 0.5 }}
         >
             <div className="container navbar-container">
-                <div className="navbar-brand" onClick={() => scrollToSection('home')}>
+                <div className="navbar-brand" onClick={() => handleTabClick('home')}>
                     <span className="gradient-text">ICSDET '26</span>
                 </div>
 
                 {/* Desktop Menu */}
                 <ul className="navbar-links desktop-menu">
-                    {navLinks.map((link) => (
-                        <li key={link.id}>
-                            <button onClick={() => scrollToSection(link.id)} className="nav-link">
-                                {link.label}
+                    {tabs.slice(0, 4).map((tab) => (
+                        <li key={tab.id}>
+                            <button
+                                onClick={() => handleTabClick(tab.id)}
+                                className={`nav-link ${activeTab === tab.id ? 'active' : ''}`}
+                            >
+                                {tab.label}
                             </button>
                         </li>
                     ))}
@@ -83,10 +74,13 @@ const Navbar = () => {
                         transition={{ duration: 0.3 }}
                     >
                         <ul className="mobile-menu-links">
-                            {navLinks.map((link) => (
-                                <li key={link.id}>
-                                    <button onClick={() => scrollToSection(link.id)} className="nav-link">
-                                        {link.label}
+                            {tabs.map((tab) => (
+                                <li key={tab.id}>
+                                    <button
+                                        onClick={() => handleTabClick(tab.id)}
+                                        className={`nav-link ${activeTab === tab.id ? 'active' : ''}`}
+                                    >
+                                        {tab.label}
                                     </button>
                                 </li>
                             ))}

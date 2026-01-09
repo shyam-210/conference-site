@@ -22,6 +22,11 @@ const CollegeHeader = () => {
                     <p className="college-accreditation">
                         Accredited by NBA and NAAC B++
                     </p>
+                    <div className="college-address">
+                        <p>Pottapalayam - 630 612</p>
+                        <p>11 km from Madurai, Sivagangai District</p>
+                        <p>Tamil Nadu, India</p>
+                    </div>
                 </div>
 
                 <div className="college-logo-right">

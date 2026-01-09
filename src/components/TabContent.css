@@ -1,0 +1,8 @@
+.tab-content {
+    min-height: calc(100vh - 200px);
+    width: 100%;
+}
+
+.tab-content>section {
+    padding-top: var(--space-2xl);
+}
