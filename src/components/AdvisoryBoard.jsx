@@ -10,7 +10,7 @@ const AdvisoryBoard = () => {
 
     // Department-wise advisory board members
     const advisoryByDepartment = {
-        'Mechanical Engineering': [
+        'Mechanical Engineering(International & National)': [
             {
                 name: 'Dr. Mathias A. Leon',
                 title: 'Consultant (Renewable Energy)',
@@ -32,7 +32,7 @@ const AdvisoryBoard = () => {
                 affiliation: 'Department of Mechanical Engineering, Thiagarajar College of Engineering, Madurai, Tamil Nadu, India'
             }
         ],
-        'Electrical and Electronics Engineering': [
+        'Electrical and Electronics Engineering(International & National)': [
             {
                 name: 'Dr. G.Y. Raja Vikhram',
                 title: 'Associate Professor',
@@ -49,7 +49,7 @@ const AdvisoryBoard = () => {
                 affiliation: 'Schneider Electric, San Jose, California, USA'
             }
         ],
-        'Electronics and Communication Engineering': [
+        'Electronics and Communication Engineering(International & National)': [
             {
                 name: 'Dr. Arun Kumar Sivaraman',
                 title: 'Research Scientist',
@@ -71,7 +71,7 @@ const AdvisoryBoard = () => {
                 affiliation: 'Department of Electronics and Communication Engineering, National Institute of Technology - Delhi, Delhi, 110040'
             }
         ],
-        'Computer Science and Allied Departments': [
+        'Computer Science and Allied Departments(International & National)': [
             {
                 name: 'Dr. R. Ramalakshmi',
                 title: 'Professor',
