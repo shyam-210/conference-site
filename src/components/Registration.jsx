@@ -40,7 +40,7 @@ const Registration = () => {
                     transition={{ duration: 0.6 }}
                 >
                     <h2 className="section-title">
-                        Registration & <span className="gradient-text">Pricing</span>
+                        Registration & <span className="gradient-text">Submission of Paper</span>
                     </h2>
                     <p className="section-subtitle">
                         Choose your registration category and join us at ICSDET '26
